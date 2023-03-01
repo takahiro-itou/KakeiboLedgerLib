@@ -3,7 +3,7 @@
 **                                                                      **
 **                  ---  Household Accounts Core.  ---                  **
 **                                                                      **
-**          Copyright (C), 2017-2022, Takahiro Itou                     **
+**          Copyright (C), 2017-2023, Takahiro Itou                     **
 **          All Rights Reserved.                                        **
 **                                                                      **
 **          License: (See COPYING and LICENSE files)                    **
@@ -15,16 +15,16 @@
 /**
 **      An Implementation of BookDocument class.
 **
-**      @file       Documents/BookDocument.cpp
+**      @file       DocCls/BookDocument.cpp
 **/
 
 #include    "Account/pch/PreCompile.h"
 
-#include    "Account/Documents/BookDocument.h"
+#include    "Account/DocCls/BookDocument.h"
 
 
 HOUSEHOLD_ACCOUNTS_NAMESPACE_BEGIN
-namespace  Documents  {
+namespace  DocCls  {
 
 namespace  {
 }   //  End of (Unnamed) namespace.
@@ -92,5 +92,5 @@ BookDocument::~BookDocument()
 //    For Internal Use Only.
 //
 
-}   //  End of namespace  Documents
+}   //  End of namespace  DocCls
 HOUSEHOLD_ACCOUNTS_NAMESPACE_END
