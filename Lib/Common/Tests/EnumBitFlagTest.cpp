@@ -1,9 +1,9 @@
 ﻿//  -*-  coding: utf-8-with-signature-unix; mode: c++  -*-  //
 /*************************************************************************
 **                                                                      **
-**                  ---  Household Accounts Core.  ---                  **
+**                  ---   Kakeibo Ledger Project   ---                  **
 **                                                                      **
-**          Copyright (C), 2017-2022, Takahiro Itou                     **
+**          Copyright (C), 2017-2026, Takahiro Itou                     **
 **          All Rights Reserved.                                        **
 **                                                                      **
 **          License: (See COPYING and LICENSE files)                    **
@@ -17,6 +17,8 @@
 **
 **      @file       Common/Tests/EnumBitFlagTest.cpp
 **/
+
+#include    "Account/pch/PreCompile.h"
 
 #include    "TestDriver.h"
 #include    "Account/Common/EnumBitFlag.h"

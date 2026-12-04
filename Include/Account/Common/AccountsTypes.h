@@ -1,9 +1,9 @@
 ﻿//  -*-  coding: utf-8-with-signature-unix; mode: c++  -*-  //
 /*************************************************************************
 **                                                                      **
-**                  ---  Household Accounts Core.  ---                  **
+**                  ---   Kakeibo Ledger Project   ---                  **
 **                                                                      **
-**          Copyright (C), 2017-2022, Takahiro Itou                     **
+**          Copyright (C), 2017-2026, Takahiro Itou                     **
 **          All Rights Reserved.                                        **
 **                                                                      **
 **          License: (See COPYING and LICENSE files)                    **
@@ -28,6 +28,12 @@
 
 #if !defined( HACORE_COMMON_INCLUDED_STRICT_TYPES_H )
 #    include    "Account/Common/StrictTypes.h"
+#endif
+
+
+#if !defined( HACORE_SYS_INCLUDED_CSTDINT )
+#    include    <cstdint>
+#    define   HACORE_SYS_INCLUDED_CSTDINT
 #endif
 
 
