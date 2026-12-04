@@ -34,115 +34,115 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ClCompile Include="..\..\Core\Lib\Common\DateTimeFormat.cpp">
+    <ClCompile Include="Lib\Common\DateTimeFormat.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\Common\DecimalCurrency.cpp">
+    <ClCompile Include="Lib\Common\DecimalCurrency.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\Common\TextParser.cpp">
+    <ClCompile Include="Lib\Common\TextParser.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
 
-    <ClCompile Include="..\..\Core\Lib\DocCls\ReceiptEntriesChunk.cpp">
+    <ClCompile Include="Lib\DocCls\ReceiptEntriesChunk.cpp">
       <Filter>Source Files\DocCls</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\DocCls\BookCategory.cpp">
+    <ClCompile Include="Lib\DocCls\BookCategory.cpp">
       <Filter>Source Files\DocCls</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\DocCls\BookDocument.cpp">
+    <ClCompile Include="Lib\DocCls\BookDocument.cpp">
       <Filter>Source Files\DocCls</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\DocCls\CategoryManager.cpp">
+    <ClCompile Include="Lib\DocCls\CategoryManager.cpp">
       <Filter>Source Files\DocCls</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\DocCls\Merchandise.cpp">
+    <ClCompile Include="Lib\DocCls\Merchandise.cpp">
       <Filter>Source Files\DocCls</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\DocCls\ReceiptInfo.cpp">
+    <ClCompile Include="Lib\DocCls\ReceiptInfo.cpp">
       <Filter>Source Files\DocCls</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\DocCls\StringTable.cpp">
+    <ClCompile Include="Lib\DocCls\StringTable.cpp">
       <Filter>Source Files\DocCls</Filter>
     </ClCompile>
 
-    <ClCompile Include="..\..\Core\Lib\Format\BookFile.cpp">
+    <ClCompile Include="Lib\Format\BookFile.cpp">
       <Filter>Source Files\Format</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Core\Lib\Format\ReceiptFile.cpp">
+    <ClCompile Include="Lib\Format\ReceiptFile.cpp">
       <Filter>Source Files\Format</Filter>
     </ClCompile>
 
-    <ClCompile Include="..\..\Core\Lib\pch\PreCompile.cpp">
+    <ClCompile Include="Lib\pch\PreCompile.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
 
   <ItemGroup>
-    <ClInclude Include="..\..\Core\Include\Account\Common\AccountsProject.h">
+    <ClInclude Include="Include\Account\Common\AccountsProject.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\AccountsTypes.h">
+    <ClInclude Include="Include\Account\Common\AccountsTypes.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\BookInterface.h">
+    <ClInclude Include="Include\Account\Common\BookInterface.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\DateTimeFormat.h">
+    <ClInclude Include="Include\Account\Common\DateTimeFormat.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\DecimalCurrency.h">
+    <ClInclude Include="Include\Account\Common\DecimalCurrency.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\EnumBitFlag.h">
+    <ClInclude Include="Include\Account\Common\EnumBitFlag.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\StrictTypes.h">
+    <ClInclude Include="Include\Account\Common\StrictTypes.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\StrictTypes.inl">
+    <ClInclude Include="Include\Account\Common\StrictTypes.inl">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\StrictVector.h">
+    <ClInclude Include="Include\Account\Common\StrictVector.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\StrictVector.inl">
+    <ClInclude Include="Include\Account\Common\StrictVector.inl">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Common\TextParser.h">
+    <ClInclude Include="Include\Account\Common\TextParser.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
 
-    <ClInclude Include="..\..\Core\Include\Account\DocCls\ReceiptEntriesChunk.h">
+    <ClInclude Include="Include\Account\DocCls\ReceiptEntriesChunk.h">
       <Filter>Header Files\DocCls</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\DocCls\BookCategory.h">
+    <ClInclude Include="Include\Account\DocCls\BookCategory.h">
       <Filter>Header Files\DocCls</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\DocCls\BookDocument.h">
+    <ClInclude Include="Include\Account\DocCls\BookDocument.h">
       <Filter>Header Files\DocCls</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\DocCls\CategoryManager.h">
+    <ClInclude Include="Include\Account\DocCls\CategoryManager.h">
       <Filter>Header Files\DocCls</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\DocCls\Merchandise.h">
+    <ClInclude Include="Include\Account\DocCls\Merchandise.h">
       <Filter>Header Files\DocCls</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\DocCls\ReceiptInfo.h">
+    <ClInclude Include="Include\Account\DocCls\ReceiptInfo.h">
       <Filter>Header Files\DocCls</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\DocCls\StringTable.h">
+    <ClInclude Include="Include\Account\DocCls\StringTable.h">
       <Filter>Header Files\DocCls</Filter>
     </ClInclude>
 
-    <ClInclude Include="..\..\Core\Include\Account\Format\BookFile.h">
+    <ClInclude Include="Include\Account\Format\BookFile.h">
       <Filter>Header Files\Format</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Core\Include\Account\Format\ReceiptFile.h">
+    <ClInclude Include="Include\Account\Format\ReceiptFile.h">
       <Filter>Header Files\Format</Filter>
     </ClInclude>
 
-    <ClInclude Include="..\..\Core\Include\Account\pch\PreCompile.h">
+    <ClInclude Include="Include\Account\pch\PreCompile.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
