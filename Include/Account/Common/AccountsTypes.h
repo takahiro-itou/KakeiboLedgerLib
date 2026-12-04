@@ -31,9 +31,9 @@
 #endif
 
 
-#if !defined( HACORE_SYS_INCLUDED_STDINT_H )
-#    include    <stdint.h>
-#    define   HACORE_SYS_INCLUDED_STDINT_H
+#if !defined( HACORE_SYS_INCLUDED_CSTDINT )
+#    include    <cstdint>
+#    define   HACORE_SYS_INCLUDED_CSTDINT
 #endif
 
 
