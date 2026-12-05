@@ -21,6 +21,7 @@
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+
   <PropertyGroup Label="Configuration" Condition="'$(Configuration)'=='Debug'">
     <UseDebugLibraries>true</UseDebugLibraries>
   </PropertyGroup>
@@ -61,18 +62,14 @@
 
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <ObjectFileName>$(IntDir)\View\Wrap\%(RelativeDir)\</ObjectFileName>
-      <PrecompiledHeader>Use</PrecompiledHeader>
-      <PrecompiledHeaderFile>Account/pch/PreCompile.h</PrecompiledHeaderFile>
       <SDLCheck>true</SDLCheck>
       <WarningLevel>Level3</WarningLevel>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -116,6 +113,8 @@
     </Link>
   </ItemDefinitionGroup>
 
+  <Import Project="$(MSBuildThisFileDirectory)Props\PreCompile.props" />
+
   <ItemGroup>
     <Text Include="ReadMe.txt" />
   </ItemGroup>
@@ -135,10 +134,6 @@
 
     <ClCompile Include="..\Core\Lib\Format\BookFile.cpp" />
     <ClCompile Include="..\Core\Lib\Format\ReceiptFile.cpp" />
-
-    <ClCompile Include="..\Core\Lib\pch\PreCompile.cpp">
-      <PrecompiledHeader>Create</PrecompiledHeader>
-    </ClCompile>
 
   </ItemGroup>
 
