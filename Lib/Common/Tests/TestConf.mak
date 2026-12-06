@@ -3,7 +3,7 @@
 ##    List of Tests.
 ##
 
-EXTRATESTS              =
+extra_tests             =
 TESTS                   =  \
         AccountsProjectTest     \
         DateTimeFormatTest      \
@@ -12,25 +12,26 @@ TESTS                   =  \
         StrictTypesTest         \
         StrictVectorTest        \
         TextParserTest          \
-        ${EXTRATESTS}
+        ${extra_tests}
+
 ##
 ##    Test Configurations.
 ##
 
-TARGET_TESTEE_LIBRARY       +=  -lhabCommon
+target_testee_library       +=  -lhabCommon
 
-DIST_NOINST_DATA_FILES      +=
-DIST_NOINST_HEADER_FILES    +=
-EXTRA_TEST_DRIVERS          +=
-LIBRARY_TEST_DRIVERS        +=
-SOURCE_TEST_DRIVERS         +=
+dist_noinst_data_files      +=
+dist_noinst_header_files    +=
+extra_test_drivers          +=
+library_test_drivers        +=
+source_test_drivers         +=
 
 ##
 ##    Compile and Link Options.
 ##
 
-TEST_CPPFLAGS_COMMON        +=
-TEST_LDFLAGS_COMMON         +=
+test_cppflags_common        +=
+test_ldflags_common         +=
 
 ##
 ##    Test Programs.
