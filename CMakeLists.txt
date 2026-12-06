@@ -15,72 +15,38 @@ cmake_minimum_required(VERSION  3.5...4.4)
 ##    パッケージの情報を指定する。
 ##
 
-set(PROJECT_NAME        HouseholdAccounts)
+set(project_name        HouseholdAccounts)
 set(serial              "0.0.0")
 
-project(${PROJECT_NAME}     VERSION  1.0.0)
+project(${project_name}     VERSION  1.0.0)
 
-##----------------------------------------------------------------
+
 ##
-##    デフォルトのコンパイルオプション。
+##    共通の .cmake ファイルの置いてある場所。
 ##
 
-If (NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE    Release)
-EndIf ()
+set(common_cmake_dir        "${PROJECT_SOURCE_DIR}/.CMake")
 
-message("Build Type = ${CMAKE_BUILD_TYPE}")
+##
+##    ターゲットシステムを判定
+##
 
-set(CXX_WARNING_FLAGS       "-Wall -Weffc++")
-set(C_WARNING_FLAGS         "-Wall")
+Include (${common_cmake_dir}/TargetSystem.cmake)
 
-set(CMAKE_CXX_FLAGS         "${CMAKE_CXX_FLAGS} ${CXX_WARNING_FLAGS}")
-set(CMAKE_C_FLAGS           "${CMAKE_C_FLAGS}   ${C_WARNING_FLAGS}")
-
-set(CMAKE_CXX_FLAGS_DEBUG       "${CMAKE_CXX_FLAGS_DEBUG} -D_DEBUG")
-set(CMAKE_C_FLAGS_DEBUG         "${CMAKE_C_FLAGS_DEBUG}   -D_DEBUG")
-
-# set(CMAKE_CXX_FLAGS_RELEASE     "${CMAKE_CXX_FLAGS_RELEASE} -DNDEBUG")
-# set(CMAKE_C_FLAGS_RELEASE       "${CMAKE_C_FLAGS_RELEASE}   -DNDEBUG")
 
 ##----------------------------------------------------------------
 ##
 ##    プロジェクトの基本設定。
 ##
 
-enable_testing()
+set(libraries_target_prefix     hab)
 
-set(COMMON_CMAKE_DIR        "${PROJECT_SOURCE_DIR}/.CMake")
-set(INCTOP_DIR_NAME         "Include")
-set(BINTOP_DIR_NAME         "Bin")
-set(LIBTOP_DIR_NAME         "Lib")
-set(INCPKG_DIR_NAME         "Account")
-set(PACKAGE_INCLUDE_DIR     "${INCTOP_DIR_NAME}/${INCPKG_DIR_NAME}")
-
-set(INCTOP_SOURCE_DIR       "${PROJECT_SOURCE_DIR}/${INCTOP_DIR_NAME}")
-set(INCTOP_BINARY_DIR       "${PROJECT_BINARY_DIR}/${INCTOP_DIR_NAME}")
-set(LIBTOP_SOURCE_DIR       "${PROJECT_SOURCE_DIR}/${LIBTOP_DIR_NAME}")
-set(LIBTOP_BINARY_DIR       "${PROJECT_BINARY_DIR}/${LIBTOP_DIR_NAME}")
-
-set(INCLUDE_SOURCE_DIR      "${INCTOP_SOURCE_DIR}/${INCPKG_DIR_NAME}")
-set(INCLUDE_BINARY_DIR      "${INCTOP_BINARY_DIR}/${INCPKG_DIR_NAME}")
 
 ##
-##    ターゲット名
+##    デフォルトのビルドオプション。
 ##
 
-set(LIBRARIES_TARGET_PREFIX     hac)
-
-##----------------------------------------------------------------
-##
-##    ビルド環境の検査。
-##
-
-Include (${COMMON_CMAKE_DIR}/EnableCxx11.cmake)
-
-Include (${COMMON_CMAKE_DIR}/CheckConstExpr.cmake)
-Include (${COMMON_CMAKE_DIR}/CheckNullPtr.cmake)
-Include (${COMMON_CMAKE_DIR}/CheckOverride.cmake)
+Include (${common_cmake_dir}/DefaultBuildOptions.cmake)
 
 ##
 ##    Project Name Space.
@@ -88,13 +54,54 @@ Include (${COMMON_CMAKE_DIR}/CheckOverride.cmake)
 
 set(HOUSEHOLD_ACCOUNTS_CNF_NAMESPACE    HABook)
 
+
 ##----------------------------------------------------------------
 ##
-##    インクルードパスの設定。
+##    ディレクトリ名。
 ##
 
-include_directories("${PROJECT_SOURCE_DIR}/Include")
-include_directories("${PROJECT_BINARY_DIR}/Include")
+set(inctop_dir_name         "Include")
+set(bintop_dir_name         "Bin")
+set(libtop_dir_name         "Lib")
+set(incpkg_dir_name         "Account")
+
+Include (${common_cmake_dir}/ConfigDirectory.cmake)
+
+
+##----------------------------------------------------------------
+##
+##    ビルド環境の検査。
+##
+
+##
+##    Check Programs.
+##
+
+##
+##    Check Header Files.
+##
+
+##
+##    Check Libraries.
+##
+
+##
+##    Check Types.
+##
+
+##
+##    Check Extra Compiler/Linker Options.
+##
+
+Include (${common_cmake_dir}/Checks/EnableCxx11.cmake)
+
+Include (${common_cmake_dir}/Checks/ConstExpr.cmake)
+Include (${common_cmake_dir}/Checks/NullPtr.cmake)
+Include (${common_cmake_dir}/Checks/Override.cmake)
+Include (${common_cmake_dir}/Checks/StaticAssert.cmake)
+Include (${common_cmake_dir}/Checks/RightValueReference.cmake)
+Include (${common_cmake_dir}/Checks/DefaultDeclarations.cmake)
+
 
 ##----------------------------------------------------------------
 ##
@@ -103,7 +110,7 @@ include_directories("${PROJECT_BINARY_DIR}/Include")
 ##
 
 set(CMAKE_MODULE_PATH
-    ${CMAKE_MODULE_PATH}  ${COMMON_CMAKE_DIR}/Modules
+    ${CMAKE_MODULE_PATH}  ${common_cmake_dir}/Packages
 )
 
 Find_Package (CppUnit)
@@ -114,13 +121,13 @@ Find_Package (CppUnit)
 ##
 
 configure_file(
-    "${INCLUDE_SOURCE_DIR}/.Config/ConfiguredProject.h.in"
-    "${INCLUDE_BINARY_DIR}/.Config/ConfiguredProject.h"
+    "${incpkg_source_dir}/.Config/ConfiguredProject.h.in"
+    "${incpkg_binary_dir}/.Config/ConfiguredProject.h"
 )
 
 configure_file(
-    "${INCLUDE_SOURCE_DIR}/.Config/Config.h.cmake.in"
-    "${INCLUDE_BINARY_DIR}/.Config/.${PROJECT_NAME}.Config.h"
+    "${incpkg_source_dir}/.Config/Config.h.cmake.in"
+    "${incpkg_binary_dir}/.Config/.${project_name}.Config.h"
 )
 
 ##----------------------------------------------------------------
@@ -129,12 +136,12 @@ configure_file(
 ##
 
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/${PROJECT_NAME}Config.cmake.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+    "${CMAKE_CURRENT_SOURCE_DIR}/${project_name}Config.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/${project_name}Config.cmake"
     @ONLY
 )
 
-install(FILES   "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+install(FILES   "${CMAKE_CURRENT_BINARY_DIR}/${project_name}Config.cmake"
         DESTINATION  .
 )
 
