@@ -20,35 +20,42 @@ set(serial              "0.0.0")
 
 project(${PROJECT_NAME}     VERSION  1.0.0)
 
-##----------------------------------------------------------------
+
 ##
-##    デフォルトのコンパイルオプション。
+##    共通の .cmake ファイルの置いてある場所。
 ##
 
-If (NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE    Release)
-EndIf ()
+set(common_cmake_dir        "${PROJECT_SOURCE_DIR}/.CMake")
 
-message("Build Type = ${CMAKE_BUILD_TYPE}")
+##
+##    ターゲットシステムを判定
+##
 
-set(CXX_WARNING_FLAGS       "-Wall -Weffc++")
-set(C_WARNING_FLAGS         "-Wall")
+Include (${common_cmake_dir}/TargetSystem.cmake)
 
-set(CMAKE_CXX_FLAGS         "${CMAKE_CXX_FLAGS} ${CXX_WARNING_FLAGS}")
-set(CMAKE_C_FLAGS           "${CMAKE_C_FLAGS}   ${C_WARNING_FLAGS}")
-
-set(CMAKE_CXX_FLAGS_DEBUG       "${CMAKE_CXX_FLAGS_DEBUG} -D_DEBUG")
-set(CMAKE_C_FLAGS_DEBUG         "${CMAKE_C_FLAGS_DEBUG}   -D_DEBUG")
-
-# set(CMAKE_CXX_FLAGS_RELEASE     "${CMAKE_CXX_FLAGS_RELEASE} -DNDEBUG")
-# set(CMAKE_C_FLAGS_RELEASE       "${CMAKE_C_FLAGS_RELEASE}   -DNDEBUG")
 
 ##----------------------------------------------------------------
 ##
 ##    プロジェクトの基本設定。
 ##
 
-enable_testing()
+##
+##    デフォルトのコンパイルオプション。
+##
+
+Include (${common_cmake_dir}/DefaultBuildOptions.cmake)
+
+##
+##    Project Name Space.
+##
+
+set(HOUSEHOLD_ACCOUNTS_CNF_NAMESPACE    HABook)
+
+
+##----------------------------------------------------------------
+##
+##    プロジェクトの基本設定。
+##
 
 set(COMMON_CMAKE_DIR        "${PROJECT_SOURCE_DIR}/.CMake")
 set(INCTOP_DIR_NAME         "Include")
@@ -86,7 +93,7 @@ Include (${COMMON_CMAKE_DIR}/CheckOverride.cmake)
 ##    Project Name Space.
 ##
 
-set(HOUSEHOLD_ACCOUNTS_CNF_NAMESPACE    HABook)
+
 
 ##----------------------------------------------------------------
 ##
