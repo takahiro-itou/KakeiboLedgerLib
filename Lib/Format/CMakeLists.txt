@@ -4,38 +4,41 @@
 ##    モジュールの設定。
 ##
 
-Set (MODULE_DIR_NAME       "Format")
-Set (MODULE_OUTPUT_NAME    "Format")
-Set (MODULE_TITLE          "Format")
+set(module_dir_name     "Format")
+set(module_title        "Format")
 
-Set (INCLIB_SOURCE_DIR     "${INCLUDE_SOURCE_DIR}/${MODULE_DIR_NAME}")
-Set (INCLIB_BINARY_DIR     "${INCLUDE_BINARY_DIR}/${MODULE_DIR_NAME}")
+Include (${common_cmake_dir}/BuildCommon/ConfigModule.cmake)
+Include (${common_cmake_dir}/BuildCommon/ConfigTarget.cmake)
+
 
 ##----------------------------------------------------------------
 ##
 ##    ソースファイルとヘッダファイルのリスト。
 ##
 
-Set (LIBRARY_SOURCE_FILES
+set(library_source_files
         BookFile.cpp
         ReceiptFile.cpp
 )
 
-Set (INCLIB_HEADER_FILES
-        ${INCLIB_SOURCE_DIR}/BookFile.h
-        ${INCLIB_SOURCE_DIR}/ReceiptFile.h
+set(inclib_header_files
+        ${inclib_source_dir}/BookFile.h
+        ${inclib_source_dir}/ReceiptFile.h
 )
 
-Set (MODULE_NEEDS_LIBRARIES
-        ${PROJECT_NAME}-${LIBRARIES_TARGET_PREFIX}DocCls
+set(module_needs_libraries
+        ${project_target_prefix}DocCls
 )
+
 
 ##----------------------------------------------------------------
 ##
 ##    ビルドとインストールの設定。
 ##
 
-Include (${COMMON_CMAKE_DIR}/BuildLibraryCommon.cmake)
+Include (${common_cmake_dir}/BuildCommon/BuildLib.cmake)
+Include (${common_cmake_dir}/BuildCommon/Install.cmake)
+
 
 ##----------------------------------------------------------------
 ##
@@ -43,4 +46,3 @@ Include (${COMMON_CMAKE_DIR}/BuildLibraryCommon.cmake)
 ##
 
 Add_SubDirectory (Tests)
-

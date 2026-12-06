@@ -4,48 +4,51 @@
 ##    モジュールの設定。
 ##
 
-set(MODULE_DIR_NAME         "Common")
-set(MODULE_OUTPUT_NAME      "Common")
-set(MODULE_TITLE            "Common")
+set(module_dir_name     "Common")
+set(module_title        "Common")
 
-set(INCLIB_SOURCE_DIR       "${INCLUDE_SOURCE_DIR}/${MODULE_DIR_NAME}")
-set(INCLIB_BINARY_DIR       "${INCLUDE_BINARY_DIR}/${MODULE_DIR_NAME}")
+Include (${common_cmake_dir}/BuildCommon/ConfigModule.cmake)
+Include (${common_cmake_dir}/BuildCommon/ConfigTarget.cmake)
+
 
 ##----------------------------------------------------------------
 ##
 ##    ソースファイルとヘッダファイルのリスト。
 ##
 
-set(LIBRARY_SOURCE_FILES
+set(library_source_files
         DateTimeFormat.cpp
         DecimalCurrency.cpp
         TextParser.cpp
 )
 
-set(INCLIB_HEADER_FILES
-        ${INCLIB_SOURCE_DIR}/AccountsProject.h
-        ${INCLIB_SOURCE_DIR}/AccountsTypes.h
-        ${INCLIB_SOURCE_DIR}/BookInterface.h
-        ${INCLIB_SOURCE_DIR}/DateTimeFormat.h
-        ${INCLIB_SOURCE_DIR}/DecimalCurrency.h
-        ${INCLIB_SOURCE_DIR}/EnumBitFlag.h
-        ${INCLIB_SOURCE_DIR}/StrictTypes.h
-        ${INCLIB_SOURCE_DIR}/StrictTypes.inl
-        ${INCLIB_SOURCE_DIR}/StrictVector.h
-        ${INCLIB_SOURCE_DIR}/StrictVector.inl
-        ${INCLIB_SOURCE_DIR}/TextParser.h
+set(inclib_header_files
+        ${inclib_source_dir}/AccountsProject.h
+        ${inclib_source_dir}/AccountsTypes.h
+        ${inclib_source_dir}/BookInterface.h
+        ${inclib_source_dir}/DateTimeFormat.h
+        ${inclib_source_dir}/DecimalCurrency.h
+        ${inclib_source_dir}/EnumBitFlag.h
+        ${inclib_source_dir}/StrictTypes.h
+        ${inclib_source_dir}/StrictTypes.inl
+        ${inclib_source_dir}/StrictVector.h
+        ${inclib_source_dir}/StrictVector.inl
+        ${inclib_source_dir}/TextParser.h
 )
+
 
 ##----------------------------------------------------------------
 ##
 ##    ビルドとインストールの設定。
 ##
 
-Include (${COMMON_CMAKE_DIR}/BuildLibraryCommon.cmake)
+Include (${common_cmake_dir}/BuildCommon/BuildLib.cmake)
+Include (${common_cmake_dir}/BuildCommon/Install.cmake)
+
 
 ##----------------------------------------------------------------
 ##
 ##    テストの設定。
 ##
 
-add_subdirectory(Tests)
+Add_SubDirectory (Tests)
