@@ -65,36 +65,47 @@ set(libtop_dir_name         "Lib")
 Include (${common_cmake_dir}/ConfigDirectory.cmake)
 
 
+##----------------------------------------------------------------
+##
+##    ビルド環境の検査。
+##
+
+##
+##    Check Programs.
+##
+
+##
+##    Check Header Files.
+##
+
+##
+##    Check Libraries.
+##
+
+##
+##    Check Types.
+##
+
+##
+##    Check Extra Compiler/Linker Options.
+##
+
+Include (${common_cmake_dir}/Checks/EnableCxx11.cmake)
+
+Include (${common_cmake_dir}/Checks/ConstExpr.cmake)
+Include (${common_cmake_dir}/Checks/NullPtr.cmake)
+Include (${common_cmake_dir}/Checks/Override.cmake)
+Include (${common_cmake_dir}/Checks/StaticAssert.cmake)
+Include (${common_cmake_dir}/Checks/RightValueReference.cmake)
+Include (${common_cmake_dir}/Checks/DefaultDeclarations.cmake)
+
+
 ##
 ##    ターゲット名
 ##
 
 set(LIBRARIES_TARGET_PREFIX     hac)
 
-##----------------------------------------------------------------
-##
-##    ビルド環境の検査。
-##
-
-Include (${COMMON_CMAKE_DIR}/EnableCxx11.cmake)
-
-Include (${COMMON_CMAKE_DIR}/CheckConstExpr.cmake)
-Include (${COMMON_CMAKE_DIR}/CheckNullPtr.cmake)
-Include (${COMMON_CMAKE_DIR}/CheckOverride.cmake)
-
-##
-##    Project Name Space.
-##
-
-
-
-##----------------------------------------------------------------
-##
-##    インクルードパスの設定。
-##
-
-include_directories("${PROJECT_SOURCE_DIR}/Include")
-include_directories("${PROJECT_BINARY_DIR}/Include")
 
 ##----------------------------------------------------------------
 ##
@@ -114,13 +125,13 @@ Find_Package (CppUnit)
 ##
 
 configure_file(
-    "${INCLUDE_SOURCE_DIR}/.Config/ConfiguredProject.h.in"
-    "${INCLUDE_BINARY_DIR}/.Config/ConfiguredProject.h"
+    "${incpkg_source_dir}/.Config/ConfiguredProject.h.in"
+    "${incpkg_binary_dir}/.Config/ConfiguredProject.h"
 )
 
 configure_file(
-    "${INCLUDE_SOURCE_DIR}/.Config/Config.h.cmake.in"
-    "${INCLUDE_BINARY_DIR}/.Config/.${PROJECT_NAME}.Config.h"
+    "${incpkg_source_dir}/.Config/Config.h.cmake.in"
+    "${incpkg_binary_dir}/.Config/.${PROJECT_NAME}.Config.h"
 )
 
 ##----------------------------------------------------------------
