@@ -15,7 +15,8 @@ cmake_minimum_required(VERSION  3.5...4.4)
 ##    パッケージの情報を指定する。
 ##
 
-set(PROJECT_NAME        HouseholdAccounts)
+# set(project_name        HouseholdAccounts)
+set(project_name        Account)
 set(serial              "0.0.0")
 
 project(${PROJECT_NAME}     VERSION  1.0.0)
@@ -40,7 +41,7 @@ Include (${common_cmake_dir}/TargetSystem.cmake)
 ##
 
 ##
-##    デフォルトのコンパイルオプション。
+##    デフォルトのビルドオプション。
 ##
 
 Include (${common_cmake_dir}/DefaultBuildOptions.cmake)
@@ -54,23 +55,15 @@ set(HOUSEHOLD_ACCOUNTS_CNF_NAMESPACE    HABook)
 
 ##----------------------------------------------------------------
 ##
-##    プロジェクトの基本設定。
+##    ディレクトリ名。
 ##
 
-set(COMMON_CMAKE_DIR        "${PROJECT_SOURCE_DIR}/.CMake")
-set(INCTOP_DIR_NAME         "Include")
-set(BINTOP_DIR_NAME         "Bin")
-set(LIBTOP_DIR_NAME         "Lib")
-set(INCPKG_DIR_NAME         "Account")
-set(PACKAGE_INCLUDE_DIR     "${INCTOP_DIR_NAME}/${INCPKG_DIR_NAME}")
+set(inctop_dir_name         "Include")
+set(bintop_dir_name         "Bin")
+set(libtop_dir_name         "Lib")
 
-set(INCTOP_SOURCE_DIR       "${PROJECT_SOURCE_DIR}/${INCTOP_DIR_NAME}")
-set(INCTOP_BINARY_DIR       "${PROJECT_BINARY_DIR}/${INCTOP_DIR_NAME}")
-set(LIBTOP_SOURCE_DIR       "${PROJECT_SOURCE_DIR}/${LIBTOP_DIR_NAME}")
-set(LIBTOP_BINARY_DIR       "${PROJECT_BINARY_DIR}/${LIBTOP_DIR_NAME}")
+Include (${common_cmake_dir}/ConfigDirectory.cmake)
 
-set(INCLUDE_SOURCE_DIR      "${INCTOP_SOURCE_DIR}/${INCPKG_DIR_NAME}")
-set(INCLUDE_BINARY_DIR      "${INCTOP_BINARY_DIR}/${INCPKG_DIR_NAME}")
 
 ##
 ##    ターゲット名
