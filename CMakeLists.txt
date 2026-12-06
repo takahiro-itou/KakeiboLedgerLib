@@ -39,6 +39,9 @@ Include (${common_cmake_dir}/TargetSystem.cmake)
 ##    プロジェクトの基本設定。
 ##
 
+set(libraries_target_prefix     hab)
+
+
 ##
 ##    デフォルトのビルドオプション。
 ##

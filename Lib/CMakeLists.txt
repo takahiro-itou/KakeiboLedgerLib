@@ -4,8 +4,6 @@
 ##    プロジェクトの基本設定。
 ##
 
-set(libraries_target_prefix     hac)
-
 
 ##----------------------------------------------------------------
 ##
@@ -14,6 +12,7 @@ set(libraries_target_prefix     hac)
 
 Add_SubDirectory (Tests)
 Add_SubDirectory (.Config)
+Add_SubDirectory (pch)
 
 Add_SubDirectory (Common)
 Add_SubDirectory (DocCls)
