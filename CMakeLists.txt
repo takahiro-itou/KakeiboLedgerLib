@@ -15,11 +15,10 @@ cmake_minimum_required(VERSION  3.5...4.4)
 ##    パッケージの情報を指定する。
 ##
 
-# set(project_name        HouseholdAccounts)
-set(project_name        Account)
+set(project_name        HouseholdAccounts)
 set(serial              "0.0.0")
 
-project(${PROJECT_NAME}     VERSION  1.0.0)
+project(${project_name}     VERSION  1.0.0)
 
 
 ##
@@ -61,6 +60,7 @@ set(HOUSEHOLD_ACCOUNTS_CNF_NAMESPACE    HABook)
 set(inctop_dir_name         "Include")
 set(bintop_dir_name         "Bin")
 set(libtop_dir_name         "Lib")
+set(incpkg_dir_name         "Account")
 
 Include (${common_cmake_dir}/ConfigDirectory.cmake)
 
